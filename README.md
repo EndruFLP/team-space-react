@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# Team Space
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A team dashboard. Employees come from an API, and teams are created and saved in the browser.
 
-Currently, two official plugins are available:
+## Screenshots
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Dashboard
 
-## React Compiler
+Employee, department, and team counts. Choosing a department opens the filtered list.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Dashboard](docs/screenshots/dashboard.png)
 
-## Expanding the ESLint configuration
+### Employees
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Search by name, 12 cards per page, and filtering from the sidebar.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+![Employees](docs/screenshots/employees.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Profile
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Role, department, contact details, and the teams the person belongs to.
 
+![Employee profile](docs/screenshots/profile.png)
+
+### Teams
+
+A team can be created, given members, and deleted. The list stays in `localStorage`.
+
+![Teams](docs/screenshots/teams.png)
+
+## Features
+
+- Loads employees from DummyJSON and groups them by the real departments from the API.
+- Searches by name and paginates the list.
+- Filters employees from the sidebar or from the Dashboard.
+- Shows an employee profile, with a photo and their teams.
+- Creates and deletes teams, and adds or removes members. Teams remain after a refresh.
+
+## Getting started
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+The app runs at [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Data
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- Employees come from `https://dummyjson.com/users?limit=208`.
+- Photos come from `https://i.pravatar.cc`, using the employee id.
+- Teams are stored in `localStorage`, under the key `teams`.
