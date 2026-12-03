@@ -43,6 +43,9 @@
 }
 
 .name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
 	color: var(--accent);
 	font-size: 20px;
 	font-weight: 600;
@@ -122,4 +125,24 @@
 	justify-content: space-between;
 	gap: 12px;
 	margin-top: 6px;
+}
+
+.count {
+	color: var(--muted);
+	font-size: 18px;
+	font-weight: 500;
+	margin-top: 2px;
+}
+
+.memberName {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	object-fit: cover;
 }

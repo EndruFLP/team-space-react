@@ -109,7 +109,12 @@ function Teams({ employees }: TeamsProps) {
 					{teams.map((team) => (
 						<li key={team.id} className={styles.row}>
 							<div>
-								<span className={styles.name}>{team.name}</span>
+								<span className={styles.name}>
+									{team.name}
+									<span className={styles.count}>
+										({team.memberIds.length} {team.memberIds.length === 1 ? 'member' : 'members'})
+									</span>
+								</span>
 								<ul className={styles.members}>
 									{team.memberIds.map((memberId) => {
 										const employee = employees.find((item) => item.id === memberId);
@@ -119,7 +124,12 @@ function Teams({ employees }: TeamsProps) {
 
 										return (
 											<li key={memberId} className={styles.member}>
-												<span>
+												<span className={styles.memberName}>
+													<img
+														className={styles.avatar}
+														src={`https://i.pravatar.cc/150?u=${employee.id}`}
+														alt=""
+													/>
 													{employee.firstName} {employee.lastName}
 												</span>
 												<button

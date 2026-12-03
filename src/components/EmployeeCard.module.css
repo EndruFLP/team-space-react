@@ -9,6 +9,19 @@
 	color: inherit;
 	cursor: pointer;
 	text-decoration: none;
+	transition: 150ms ease-in;
+}
+
+.card:hover {
+	background: #623c94;
+}
+
+.card:hover .role,
+.card:hover .department {
+	color: var(--text);
+}
+.card:hover .name {
+	color: var(--muted);
 }
 
 .avatar {
@@ -22,6 +35,7 @@
 	margin: 0;
 	font-size: 16px;
 	font-weight: 600;
+	color: var(--text);
 }
 
 .role,

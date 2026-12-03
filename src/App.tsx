@@ -27,7 +27,12 @@ function App() {
 			<Sidebar employees={employees} department={department} onDepartmentChange={setDepartment} />
 			<main className={styles.content}>
 				<Routes>
-					<Route path="/" element={<Dashboard />} />
+					<Route
+						path="/"
+						element={
+							<Dashboard employees={employees} loading={loading} onDepartmentChange={setDepartment} />
+						}
+					/>
 					<Route
 						path="/employees"
 						element={

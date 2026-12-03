@@ -2,11 +2,10 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: 8px;
+	gap: 16px;
 }
 
 .back {
-	margin-bottom: 8px;
 	color: var(--muted);
 	text-decoration: none;
 	border: 1px solid var(--muted);
@@ -20,24 +19,81 @@
 	border: 1px solid var(--text);
 }
 
+.card {
+	width: 100%;
+	max-width: 640px;
+	padding: 24px;
+	border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+	border-radius: 16px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 18%, #1c1229), #1c1229 46%);
+}
+
+.heading {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+.avatar {
+	width: 96px;
+	height: 96px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid var(--accent);
+}
+
 .name {
-	margin: 8px 0 0;
-	font-size: 32px;
+	margin: 0;
+	font-size: 28px;
 	font-weight: 600;
 }
 
 .role,
 .department,
 .email,
-.phone {
-	margin: 0;
+.phone,
+.teamsEmpty {
+	margin: 4px 0 0;
+}
+
+.role {
+	color: var(--accent);
+}
+
+.department,
+.email,
+.phone,
+.teamsEmpty {
 	color: var(--muted);
 }
 
-.avatar {
-	width: 136px;
-	height: 136px;
-	border-radius: 50%;
-	object-fit: cover;
-	border: 3px solid rebeccapurple;
+.details {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.teamsTitle {
+	margin: 20px 0 0;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.teams {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	list-style: none;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.team {
+	padding: 6px 12px;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--accent) 24%, transparent);
+	color: var(--text);
 }
