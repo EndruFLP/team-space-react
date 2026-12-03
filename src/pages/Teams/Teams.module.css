@@ -62,12 +62,13 @@
 
 .row {
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: space-between;
-	gap: 12px;
-	padding: 12px 14px;
-	border-radius: 12px;
-	background: #1c1229;
+	gap: 16px;
+	padding: 20px;
+	border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+	border-radius: 16px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, #1c1229), #1c1229 28%);
 }
 
 .remove,
@@ -124,7 +125,10 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	margin-top: 6px;
+	margin-top: 8px;
+	padding: 6px 8px;
+	border-radius: 10px;
+	background: color-mix(in srgb, var(--text) 4%, transparent);
 }
 
 .count {

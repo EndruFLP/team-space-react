@@ -9,28 +9,30 @@
 	display: flex;
 	gap: 12px;
 	margin-top: 20px;
-	font-size: 20px;
-	font-weight: 600;
 }
 
 .stat {
 	display: flex;
+	flex: 1;
 	flex-direction: column;
-	gap: 4px;
+	gap: 8px;
 	min-width: 180px;
-	padding: 16px;
-	border-radius: 12px;
-	background: #1c1229;
+	padding: 20px;
+	border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+	border-radius: 16px;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 18%, #1c1229), #1c1229 70%);
 }
 
 .value {
 	color: var(--text);
-	font-size: 28px;
+	font-size: 36px;
 	font-weight: 600;
 }
 
 .label {
 	color: var(--muted);
+	font-size: 14px;
+	font-weight: 500;
 }
 
 .departments {
@@ -48,15 +50,27 @@
 	align-items: center;
 	width: 100%;
 	padding: 12px 14px;
-	border: 0;
+	border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
 	border-radius: 12px;
 	color: var(--text);
 	background: #1c1229;
 	font: inherit;
 	cursor: pointer;
-	transition: 50ms ease-in;
+	transition:
+		background 150ms ease-in,
+		border-color 150ms ease-in;
 }
 
 .department:hover {
 	background: #623c94;
+	border-color: transparent;
+}
+
+.count {
+	color: var(--accent);
+	font-weight: 600;
+}
+
+.department:hover .count {
+	color: var(--text);
 }

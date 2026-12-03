@@ -27,6 +27,11 @@
 	font: inherit;
 }
 
+.search:focus {
+	outline: none;
+	border-color: var(--accent);
+}
+
 .search::-webkit-search-cancel-button {
 	cursor: pointer;
 }
@@ -56,9 +61,17 @@
 	color: var(--text);
 	font: inherit;
 	cursor: pointer;
+	transition:
+		background 150ms ease-in,
+		border-color 150ms ease-in;
 }
 
 .pageButton:disabled {
 	opacity: 0.4;
 	cursor: default;
+}
+
+.pageButton:hover:not(:disabled) {
+	background: #623c94;
+	border-color: transparent;
 }

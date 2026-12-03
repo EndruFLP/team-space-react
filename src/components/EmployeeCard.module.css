@@ -3,7 +3,7 @@
 	align-items: center;
 	gap: 16px;
 	padding: 16px;
-	background: #1c1229;
+	background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 14%, #1c1229), #1c1229 55%);
 	border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
 	border-radius: 16px;
 	color: inherit;

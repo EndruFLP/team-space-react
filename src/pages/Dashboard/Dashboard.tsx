@@ -61,7 +61,7 @@ function Dashboard({ employees, loading, onDepartmentChange }: DashboardProps) {
 						<li key={name}>
 							<button className={styles.department} type="button" onClick={() => openDepartment(name)}>
 								<span>{name}</span>
-								<span>{count}</span>
+								<span className={styles.count}>{count}</span>
 							</button>
 						</li>
 					);
